@@ -1,0 +1,590 @@
+/* =========================================================
+ * Campus Money - 대학생 월 생활비 관리 웹사이트 공통 디자인
+ * 적용 페이지: index.html / expense.html / analysis.html
+ * 담당: 팀원 2 (CSS / 디자인)   브랜치: feature/design
+ *
+ * 콘셉트: "믿을 수 있는 금융 서비스"
+ *  - 남색(네이비) + 파란색 기본 색상으로 신뢰감
+ *  - 숫자는 고정폭 숫자(tabular-nums) + 오른쪽 정렬
+ *  - 지출은 빨간색, 수입은 초록색으로 색상 규칙 통일
+ *
+ * 목차
+ *  1. 색상·폰트 변수      7. 요약 카드(통계)
+ *  2. 기본 스타일          8. 금액 표시
+ *  3. 레이아웃             9. 표
+ *  4. 헤더·네비게이션     10. 진행 바·그래프
+ *  5. 카드                11. 배지·빈 상태
+ *  6. 버튼·입력창         12. 페이지별 요소
+ *                         (지출 목록 / 예산 초과 알림 / 소비 분석)
+ *                         13. 반응형
+ * ========================================================= */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* ---------- 1. 색상·폰트 변수 ---------- */
+:root {
+  /* 기본 색상 */
+  --navy: #0f1e3d;
+  --navy-2: #1a2c55;
+  --primary: #1b64da;
+  --primary-dark: #1450b8;
+  --primary-soft: #e8f0fd;
+
+  /* 의미 색상 (금액) */
+  --income: #0a9f6c;
+  --income-soft: #e3f6ef;
+  --expense: #e03e3e;
+  --expense-soft: #fdeaea;
+  --warning: #f08c00;
+  --warning-soft: #fff3e0;
+
+  /* 배경·글자 */
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --text: #191f28;
+  --text-sub: #4e5968;
+  --text-muted: #8b95a1;
+  --line: #e5e8eb;
+
+  /* 모양 */
+  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(15, 30, 61, 0.06), 0 6px 20px rgba(15, 30, 61, 0.06);
+  --shadow-hover: 0 4px 12px rgba(15, 30, 61, 0.1), 0 12px 32px rgba(15, 30, 61, 0.08);
+
+  /* 폰트 */
+  --font: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+/* ---------- 2. 기본 스타일 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0 0 12px; line-height: 1.3; letter-spacing: -0.02em; }
+h1 { font-size: 26px; font-weight: 800; }
+h2 { font-size: 20px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0 0 10px; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+:focus-visible { outline: 3px solid rgba(27, 100, 218, 0.4); outline-offset: 2px; }
+
+/* ---------- 3. 레이아웃 ---------- */
+main, .container {
+  display: block;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+section { margin-bottom: 20px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+.page-title { margin-bottom: 24px; }
+.page-title p { color: var(--text-sub); }
+
+/* ---------- 4. 헤더·네비게이션 ---------- */
+header {
+  background: var(--navy);
+  color: #fff;
+}
+header .inner,
+header > nav,
+.site-header .inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.site-header,
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  box-shadow: 0 2px 12px rgba(15, 30, 61, 0.25);
+}
+header h1, .logo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo::before {
+  content: "₩";
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: var(--primary);
+  font-size: 17px;
+}
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.15s, color 0.15s;
+}
+nav a:hover { color: #fff; background: var(--navy-2); text-decoration: none; }
+nav a.active, nav a[aria-current="page"] { color: #fff; background: var(--primary); }
+
+/* 헤더 밖(밝은 배경)에 있는 네비게이션 */
+main nav a { color: var(--text-sub); }
+main nav a:hover { color: var(--primary); background: var(--primary-soft); }
+
+footer {
+  text-align: center;
+  padding: 28px 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- 5. 카드 ---------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- 6. 버튼·입력창 ---------- */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+button:hover, .btn:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+button:active, .btn:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary, button[type="submit"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover, button[type="submit"]:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+.btn-danger { color: var(--expense); }
+.btn-danger:hover { background: var(--expense-soft); border-color: var(--expense); color: var(--expense); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-block { width: 100%; }
+
+form { margin: 0; }
+.form-grid { display: grid; gap: 16px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #f9fafb;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+input:hover, select:hover, textarea:hover { border-color: #c9cfd6; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27, 100, 218, 0.15);
+}
+input[type="number"] { font-variant-numeric: tabular-nums; }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--primary); }
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+/* ---------- 7. 요약 카드(통계) ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--line);
+}
+.stat-label { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+.stat-value {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-sub { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
+
+.stat.primary {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
+  border-top-color: transparent;
+  color: #fff;
+}
+.stat.primary .stat-label,
+.stat.primary .stat-sub { color: rgba(255, 255, 255, 0.75); }
+.stat.income { border-top-color: var(--income); }
+.stat.income .stat-value { color: var(--income); }
+.stat.expense { border-top-color: var(--expense); }
+.stat.expense .stat-value { color: var(--expense); }
+.stat.warning { border-top-color: var(--warning); }
+
+/* ---------- 8. 금액 표시 ---------- */
+.amount, .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.income, .plus { color: var(--income); }
+.expense, .minus { color: var(--expense); }
+
+/* ---------- 9. 표 ---------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+}
+caption {
+  text-align: left;
+  padding: 0 0 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f6f7f9;
+  color: var(--text-sub);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+tbody td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.12s; }
+tbody tr:hover { background: #f8faff; }
+tfoot td {
+  padding: 14px 16px;
+  font-weight: 800;
+  background: #f6f7f9;
+  border-top: 2px solid var(--line);
+}
+/* 금액 열은 오른쪽 정렬 */
+th.num, td.num, td.amount, th.amount { text-align: right; }
+
+/* ---------- 10. 진행 바·그래프 ---------- */
+.progress {
+  height: 12px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--primary), #4b8df8);
+  transition: width 0.5s ease;
+}
+.progress-bar.warning { background: var(--warning); }
+.progress-bar.danger { background: var(--expense); }
+progress { width: 100%; height: 12px; accent-color: var(--primary); }
+
+/* <canvas> 그래프 (Chart.js 등) */
+.chart-box {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+}
+.chart-box canvas { width: 100% !important; max-height: 320px; }
+
+/* CSS만으로 만드는 가로 막대 그래프
+   <ul class="bar-chart"><li class="bar-item">
+     <div class="bar-label"><span>식비</span><span>120,000원</span></div>
+     <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+   </li></ul> */
+.bar-chart { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.bar-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+.bar-label span:last-child { color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.bar-track { height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+
+/* 그래프 범례 */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: var(--text-sub); }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+/* ---------- 11. 배지·빈 상태·알림 ---------- */
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge.income { background: var(--income-soft); color: var(--income); }
+.badge.expense { background: var(--expense-soft); color: var(--expense); }
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.alert.warning { background: var(--warning-soft); color: #a35c00; }
+.alert.danger { background: var(--expense-soft); color: #b32424; }
+
+/* ---------- 12. 페이지별 요소 ---------- */
+
+/* [index.html] 예산 설정 폼 - 입력창과 버튼을 한 줄로
+   <form class="budget-form"><input type="number"><button>저장</button></form> */
+.budget-form { display: flex; gap: 8px; }
+.budget-form input { flex: 1; min-width: 0; }
+.budget-form button { flex-shrink: 0; }
+
+/* [index.html] 예산 초과 알림 - JS에서 .show 를 붙이면 표시
+   <div class="budget-alert">예산을 초과했어요!</div> */
+.budget-alert {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  background: var(--expense-soft);
+  border: 1px solid #f5c2c2;
+  color: #b32424;
+  font-weight: 600;
+  animation: alert-in 0.3s ease;
+}
+.budget-alert::before { content: "⚠️"; font-size: 18px; }
+.budget-alert.show { display: flex; }
+.budget-alert.warning { background: var(--warning-soft); border-color: #ffd8a8; color: #a35c00; }
+@keyframes alert-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* [index.html / expense.html] 지출 목록 (표 대신 목록으로 만들 때)
+   <ul class="expense-list">
+     <li class="expense-item">
+       <span class="expense-icon">🍚</span>
+       <div class="expense-info"><p class="expense-title">학식 점심</p><p class="expense-meta">11/30 · 식비</p></div>
+       <span class="expense-amount">-5,500원</span>
+       <button class="delete-btn">삭제</button>
+     </li>
+   </ul> */
+.expense-list { list-style: none; margin: 0; padding: 0; }
+.expense-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.expense-item:last-child { border-bottom: none; }
+.expense-icon {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  font-size: 20px;
+}
+.expense-info { min-width: 0; }
+.expense-title {
+  margin: 0;
+  font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.expense-meta { margin: 0; font-size: 13px; color: var(--text-muted); }
+.expense-amount {
+  font-weight: 700;
+  color: var(--expense);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.delete-btn {
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-color: transparent;
+  background: transparent;
+}
+.delete-btn:hover { color: var(--expense); background: var(--expense-soft); border-color: transparent; }
+
+/* 카드 하단 "전체 보기" 링크 */
+.more-link { display: block; margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; }
+
+/* [analysis.html] 가장 많이 소비한 카테고리
+   <div class="top-category">
+     <span class="top-category-icon">🏠</span>
+     <div><p class="stat-label">가장 많이 쓴 카테고리</p><p class="top-category-name">주거·관리비</p><p class="stat-sub">250,000원 · 53%</p></div>
+   </div> */
+.top-category {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.top-category .stat-label, .top-category .stat-sub { color: rgba(255, 255, 255, 0.75); }
+.top-category-icon {
+  width: 60px; height: 60px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 30px;
+}
+.top-category-name { margin: 0; font-size: 24px; font-weight: 800; }
+
+/* [analysis.html] 소비 비율 도넛 그래프 (CSS conic-gradient)
+   JS 예: donut.style.background = "conic-gradient(#1b64da 0% 53%, #4b8df8 53% 65%, ...)";
+   <div class="donut"><div class="donut-center"><span>총 지출</span><strong>467,800원</strong></div></div> */
+.chart-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.chart-row .bar-chart { flex: 1; min-width: 220px; }
+.donut {
+  width: 180px; height: 180px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--line);
+  display: grid; place-items: center;
+}
+.donut-center {
+  width: 116px; height: 116px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid; place-content: center;
+  text-align: center;
+}
+.donut-center span { font-size: 12px; color: var(--text-muted); }
+.donut-center strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* 카테고리 색상 (그래프·아이콘에 공통 사용) */
+.cat-food     { --cat: #1b64da; }
+.cat-transport{ --cat: #4b8df8; }
+.cat-shopping { --cat: #8b5cf6; }
+.cat-leisure  { --cat: #ec4899; }
+.cat-study    { --cat: #0a9f6c; }
+.cat-etc      { --cat: #8b95a1; }
+.bar-fill[class*="cat-"], .legend-dot[class*="cat-"] { background: var(--cat); }
+
+/* ---------- 13. 반응형 ---------- */
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  main, .container { padding: 20px 16px 40px; }
+  .site-header, body > header { flex-wrap: wrap; padding: 12px 16px; gap: 8px; }
+  nav { width: 100%; overflow-x: auto; }
+  nav ul { flex-wrap: nowrap; }
+  nav a { white-space: nowrap; padding: 7px 12px; font-size: 14px; }
+  .card { padding: 18px; }
+  h1 { font-size: 22px; }
+  /* 좁은 화면에서는 표를 좌우로 스크롤 (글자가 세로로 쪼개지지 않게) */
+  .table-wrap table { min-width: 600px; }
+  tbody td { white-space: nowrap; }
+  .chart-row { justify-content: center; }
+  .expense-item { grid-template-columns: auto 1fr auto; gap: 10px; }
+  .expense-item .delete-btn { grid-column: 2 / -1; justify-self: end; padding: 2px 8px; }
+}
+
+@media (max-width: 480px) {
+  .summary { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 14px; }
+  .stat-value { font-size: 19px; }
+  .stat.primary { grid-column: 1 / -1; }
+  thead th, tbody td, tfoot td { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
