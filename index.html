@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Campus Money - 대학생 생활비 관리</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+        <div class="logo">
+            <a href="index.html">Campus Money</a>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html" class="active">대시보드</a>
+            <a href="expense.html">지출 관리</a>
+            <a href="analysis.html">소비 분석</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container">
+
+    <!-- 페이지 제목 -->
+    <section class="page-header">
+        <div>
+            <p class="sub-title">COLLEGE LIFE FINANCE</p>
+            <h1>이번 달 생활비</h1>
+            <p>대학생의 생활비를 간편하게 관리해보세요.</p>
+        </div>
+    </section>
+
+
+    <!-- 예산 입력 -->
+    <section class="budget-setting card">
+        <div>
+            <h2>이번 달 예산</h2>
+            <p>사용할 수 있는 월 생활비를 설정하세요.</p>
+        </div>
+
+        <div class="budget-form">
+            <input
+                type="number"
+                id="budget-input"
+                placeholder="예산 금액 입력"
+                min="0"
+            >
+
+            <button
+                type="button"
+                id="budget-save-btn"
+                class="btn btn-primary">
+                예산 저장
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 요약 카드 -->
+    <section class="summary-grid">
+
+        <div class="summary-card card">
+            <p>이번 달 예산</p>
+            <h2 id="total-budget">0원</h2>
+        </div>
+
+        <div class="summary-card card">
+            <p>총 지출</p>
+            <h2 id="total-expense">0원</h2>
+        </div>
+
+        <div class="summary-card card">
+            <p>남은 예산</p>
+            <h2 id="remaining-budget">0원</h2>
+        </div>
+
+        <div class="summary-card card">
+            <p>사용률</p>
+            <h2 id="budget-rate">0%</h2>
+        </div>
+
+    </section>
+
+
+    <!-- 예산 진행률 -->
+    <section class="card progress-card">
+
+        <div class="section-title">
+            <h2>예산 사용 현황</h2>
+            <span id="budget-status">예산을 설정해주세요.</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="budget-progress"></div>
+        </div>
+
+    </section>
+
+
+    <!-- 초과 경고 -->
+    <div id="budget-alert" class="alert hidden">
+        예산을 초과했습니다. 지출을 확인해보세요.
+    </div>
+
+
+    <!-- 최근 지출 -->
+    <section class="card">
+
+        <div class="section-title">
+            <div>
+                <h2>최근 지출</h2>
+                <p>최근에 등록한 지출 내역입니다.</p>
+            </div>
+
+            <a href="expense.html" class="text-link">
+                전체 보기 →
+            </a>
+        </div>
+
+        <div id="recent-expense-list" class="expense-list">
+            <p class="empty-message">등록된 지출이 없습니다.</p>
+        </div>
+
+    </section>
+
+
+    <!-- 메뉴 -->
+    <section class="quick-menu">
+
+        <a href="expense.html" class="menu-card card">
+            <span class="menu-icon">＋</span>
+            <h3>지출 등록</h3>
+            <p>새로운 지출 내역을 추가하세요.</p>
+        </a>
+
+        <a href="analysis.html" class="menu-card card">
+            <span class="menu-icon">↗</span>
+            <h3>소비 분석</h3>
+            <p>카테고리별 소비 내역을 확인하세요.</p>
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>© 2026 Campus Money</p>
+</footer>
+
+</body>
+</html>
