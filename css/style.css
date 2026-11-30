@@ -1,0 +1,612 @@
+/* =========================================
+   Campus Money - 공통 디자인 (css/style.css)
+   담당: 팀원 2 (Design)   브랜치: feature/design
+
+   팀원들이 작성한 HTML의 class 이름에 맞춰 작성
+   - index.html    (팀원 1)
+   - expense.html  (팀원 3)
+   - analysis.html (팀원 4)
+========================================= */
+
+
+/* ---------- 1. 색상 변수 ---------- */
+:root {
+    --navy: #0f1e3d;
+    --primary: #1b64da;
+    --primary-dark: #1450b8;
+    --primary-light: #e8f0fd;
+
+    --danger: #c92a2a;
+    --danger-light: #fdeaea;
+    --warning: #e67700;
+
+    --bg: #f2f4f8;
+    --white: #ffffff;
+    --text: #191f28;
+    --text-sub: #4e5968;
+    --text-light: #636e7b;
+    --border: #e5e8eb;
+
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 30, 61, 0.08);
+}
+
+
+/* ---------- 2. 기본 스타일 ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+h1, h2, h3 {
+    margin: 0 0 8px;
+    line-height: 1.3;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* JavaScript에서 class="hidden"을 붙이면 숨김 */
+.hidden {
+    display: none !important;
+}
+
+
+/* ---------- 3. 레이아웃 ---------- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.container {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+main section {
+    margin-bottom: 20px;
+}
+
+
+/* ---------- 4. 헤더 / 네비게이션 ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--navy);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.logo a {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+.nav a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav a.active {
+    color: var(--white);
+    background-color: var(--primary);
+}
+
+
+/* ---------- 5. 페이지 제목 ---------- */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header .sub-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+}
+
+.page-header p {
+    color: var(--text-sub);
+}
+
+
+/* ---------- 6. 카드 ---------- */
+.card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    font-size: 19px;
+}
+
+.card p {
+    color: var(--text-sub);
+}
+
+/* 카드 안 제목 줄 (제목 왼쪽, 링크·상태 오른쪽) */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-title h2 {
+    margin-bottom: 2px;
+}
+
+.section-title p,
+.section-title span {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.text-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- 7. 버튼 ---------- */
+.btn {
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--bg);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* 삭제 버튼 (지출 목록) */
+.btn-delete {
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--danger);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-light);
+}
+
+
+/* ---------- 8. 입력창 ---------- */
+input,
+select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #f9fafb;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(27, 100, 218, 0.15);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-sub);
+}
+
+
+/* ---------- 9. [index] 예산 설정 ---------- */
+.budget-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.budget-form {
+    display: flex;
+    gap: 8px;
+    width: 380px;
+}
+
+.budget-form .btn {
+    white-space: nowrap;
+}
+
+
+/* ---------- 10. [index] 요약 카드 ---------- */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.summary-card {
+    border-top: 4px solid var(--primary);
+}
+
+.summary-card p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card h2 {
+    margin: 6px 0 0;
+    font-size: 26px;
+}
+
+/* 총 지출 카드는 빨간색 */
+.summary-card:nth-child(2) {
+    border-top-color: var(--danger);
+}
+
+.summary-card:nth-child(2) h2 {
+    color: var(--danger);
+}
+
+
+/* ---------- 11. [index] 예산 진행률 ---------- */
+/* .progress-bar = 회색 바탕, 안쪽 div(#budget-progress) = 채워지는 막대
+   JavaScript에서 #budget-progress의 style.width를 바꾸면 됨 */
+.progress-bar {
+    height: 14px;
+    background-color: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar > div {
+    width: 0;
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+/* 80% 이상: class="warning", 100% 초과: class="danger" (JavaScript에서 추가) */
+.progress-bar > div.warning {
+    background-color: var(--warning);
+}
+
+.progress-bar > div.danger {
+    background-color: var(--danger);
+}
+
+
+/* ---------- 12. [index] 예산 초과 알림 ---------- */
+.alert {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #f5c2c2;
+    border-radius: 10px;
+    background-color: var(--danger-light);
+    color: var(--danger);
+    font-weight: 600;
+}
+
+
+/* ---------- 13. 지출 목록 (index 최근 지출 / expense 전체 목록) ---------- */
+.expense-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.expense-item:last-child {
+    border-bottom: none;
+}
+
+.expense-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.expense-category {
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.expense-desc {
+    font-weight: 600;
+}
+
+.expense-date {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.expense-amount {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--danger);
+    white-space: nowrap;
+}
+
+.empty-message {
+    padding: 28px 0;
+    text-align: center;
+    color: var(--text-light);
+}
+
+
+/* ---------- 14. [index] 바로가기 메뉴 ---------- */
+.quick-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.menu-card {
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 30, 61, 0.12);
+}
+
+.menu-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 40px;
+    text-align: center;
+}
+
+
+/* ---------- 15. [expense] 지출 입력 폼 ---------- */
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.expense-form .btn {
+    grid-column: 1 / -1;
+}
+
+
+/* ---------- 16. [analysis] 소비 분석 ---------- */
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.analysis-grid .card p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.analysis-number {
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+/* 총 지출은 빨간색, 가장 많이 쓴 분야는 파란색 */
+#analysis-total {
+    color: var(--danger);
+}
+
+#top-category {
+    color: var(--primary);
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.category-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.category-name {
+    font-weight: 700;
+}
+
+.category-money {
+    color: var(--text-sub);
+}
+
+.category-progress {
+    height: 10px;
+    background-color: var(--bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.category-progress-inner {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+/* 1등 카테고리 막대만 진하게, 나머지는 연하게 */
+.category-item:not(:first-child) .category-progress-inner {
+    background-color: #6f9ef0;
+}
+
+.card .analysis-message {
+    margin-top: 8px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+
+/* ---------- 17. 푸터 ---------- */
+.footer {
+    padding: 24px 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+
+/* ---------- 18. 반응형 ---------- */
+/* 태블릿 */
+@media (max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .budget-setting {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .budget-form {
+        width: 100%;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .nav-container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .nav a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .summary-card h2,
+    .analysis-number {
+        font-size: 21px;
+    }
+
+    .quick-menu,
+    .analysis-grid,
+    .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-info {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+}
