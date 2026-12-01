@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Money - 소비 분석</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script
+        src="js/analysis.js"
+        defer>
+    </script>
+
+</head>
+
+
+<body>
+
+<header class="header">
+
+    <div class="container nav-container">
+
+        <div class="logo">
+            <a href="index.html">
+                Campus Money
+            </a>
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="index.html">
+                대시보드
+            </a>
+
+            <a href="expense.html">
+                지출 관리
+            </a>
+
+            <a href="analysis.html" class="active">
+                소비 분석
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="page-header">
+
+        <p class="sub-title">
+            SPENDING ANALYSIS
+        </p>
+
+        <h1>
+            소비 분석
+        </h1>
+
+        <p>
+            나의 지출 패턴을 확인해보세요.
+        </p>
+
+    </section>
+
+
+    <!-- 분석 요약 -->
+    <section class="analysis-grid">
+
+        <div class="card">
+
+            <p>
+                총 지출
+            </p>
+
+            <div
+                id="analysis-total"
+                class="analysis-number">
+                0원
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <p>
+                가장 많이 소비한 분야
+            </p>
+
+            <div
+                id="top-category"
+                class="analysis-number">
+                -
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 카테고리 분석 -->
+    <section class="card">
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    카테고리별 지출
+                </h2>
+
+                <p>
+                    각 카테고리가 전체 지출에서 차지하는 비율입니다.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="category-list"
+            class="category-list">
+
+        </div>
+
+    </section>
+
+
+    <!-- 분석 안내 -->
+    <section class="card" style="margin-top: 20px;">
+
+        <h2>
+            소비 분석 결과
+        </h2>
+
+        <p
+            id="analysis-message"
+            class="analysis-message">
+            지출 내역을 등록하면 소비 분석 결과가 표시됩니다.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026 Campus Money
+    </p>
+
+</footer>
+
+</body>
+
+</html>
