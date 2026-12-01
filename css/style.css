@@ -461,8 +461,19 @@ label {
     flex-direction: column;
 }
 
-.expense-form .btn {
+/* 지출 내용 칸은 한 줄 전체 사용 */
+.form-group.full {
     grid-column: 1 / -1;
+}
+
+/* 등록 버튼: 금액 칸 옆에 높이를 맞춰 배치 */
+.form-submit {
+    display: flex;
+    align-items: flex-end;
+}
+
+.form-submit .btn {
+    width: 100%;
 }
 
 
