@@ -1,0 +1,273 @@
+
+/* =========================================
+   Campus Money V2 - 전체 레이아웃 개선
+   담당: 팀원 1
+   Branch: feature/layout-v2
+========================================= */
+
+
+/* 1. 전체 페이지 배치 */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+main.container {
+    flex: 1;
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+
+/* 2. 대시보드 레이아웃 */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-content: start;
+    align-items: start;
+}
+
+/* 기본적으로 각 영역은 전체 너비 사용 */
+
+.dashboard-layout > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.dashboard-layout .page-header {
+    margin-bottom: 0;
+}
+
+
+/* 3. 예산 입력 영역 */
+
+.budget-setting {
+    gap: 24px;
+}
+
+.budget-form {
+    width: min(420px, 100%);
+}
+
+.budget-form input {
+    min-width: 0;
+}
+
+.budget-form .btn {
+    flex-shrink: 0;
+}
+
+
+/* 4. 예산 요약 카드 */
+
+.summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.summary-card {
+    min-width: 0;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.summary-card h2 {
+    overflow-wrap: anywhere;
+}
+
+
+/* 5. 최근 지출 영역 */
+
+.dashboard-layout > .recent-expenses {
+    grid-column: 1;
+    min-height: 280px;
+}
+
+.expense-item {
+    min-width: 0;
+    gap: 16px;
+}
+
+.expense-item > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* 6. 바로가기 메뉴 */
+
+.dashboard-layout > .quick-menu {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.menu-card {
+    min-width: 0;
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* 7. 공통 제목 영역 */
+
+.section-title {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav {
+    flex-wrap: wrap;
+}
+
+
+/* 8. 지출 관리 및 소비 분석 */
+
+.expense-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.analysis-number {
+    overflow-wrap: anywhere;
+}
+
+
+/* 9. 태블릿 화면 */
+
+@media (max-width: 900px) {
+
+    .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .dashboard-layout > .recent-expenses,
+    .dashboard-layout > .quick-menu {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard-layout > .quick-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .budget-setting {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .budget-form {
+        width: 100%;
+    }
+}
+
+
+/* 10. 스마트폰 화면 */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main.container {
+        padding-top: 24px;
+        padding-bottom: 32px;
+    }
+
+    .dashboard-layout {
+        gap: 16px;
+    }
+
+    .nav-container {
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .nav {
+        justify-content: center;
+    }
+
+    .summary-grid {
+        gap: 12px;
+    }
+
+    .summary-card {
+        min-height: 105px;
+    }
+
+    .dashboard-layout > .quick-menu,
+    .analysis-grid,
+    .expense-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .budget-form {
+        flex-direction: column;
+    }
+
+    .budget-form .btn {
+        width: 100%;
+    }
+
+    .expense-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .menu-card {
+        min-height: 110px;
+    }
+}
+
+
+/* 11. 작은 스마트폰 화면 */
+
+@media (max-width: 360px) {
+
+    .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
