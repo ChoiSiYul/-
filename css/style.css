@@ -229,8 +229,13 @@ main section {
 /* 삭제 버튼 (지출 목록) */
 .btn-delete {
     padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    font-family: inherit;
     font-size: 13px;
     color: var(--danger);
+    cursor: pointer;
 }
 
 .btn-delete:hover {
@@ -406,6 +411,27 @@ label {
 .expense-amount {
     margin-left: auto;
     font-weight: 700;
+    color: var(--danger);
+    white-space: nowrap;
+}
+
+/* 팀원 3·5의 JavaScript가 만드는 지출 목록 구조에 맞춤
+   <div class="expense-item">
+     <div><strong>내용</strong><p>카테고리 · 날짜</p></div>
+     <strong>금액</strong>
+     <button class="btn-delete">삭제</button>
+   </div> */
+.expense-item > div strong {
+    font-weight: 600;
+}
+
+.card .expense-item > div p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.expense-item > strong {
+    margin-left: auto;
     color: var(--danger);
     white-space: nowrap;
 }
