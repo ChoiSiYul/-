@@ -2,7 +2,7 @@
     const budgetKeys = ["campusMoneyBudget", "monthlyBudget", "budget", "totalBudget"];
     const expenseKeys = ["campusMoneyExpenses", "expenses", "expenseList", "expense_list"];
 
-    let budget = 500000;
+    let budget = 0;
     for (const key of budgetKeys) {
         const raw = localStorage.getItem(key);
         if (raw !== null) {
@@ -71,7 +71,7 @@ function ensureProgressElements() {
 
         const target =
             document.querySelector("#expense-list, .expense-list, main, form") || document.body;
-        target.prepend(container);
+        if (target.id === "expense-list") { target.before(container); } else { target.prepend(container); }
     }
 
     return { progress, result };
@@ -94,7 +94,7 @@ function renderProgress() {
 }
 
 document.addEventListener("DOMContentLoaded", renderProgress);
-document.addEventListener("input", renderProgress);
+document.addEventListener("input", renderProgress); document.addEventListener("submit", () => setTimeout(renderProgress, 0));
 document.addEventListener("click", () => setTimeout(renderProgress, 50));
 window.addEventListener("storage", renderProgress);
 renderProgress();

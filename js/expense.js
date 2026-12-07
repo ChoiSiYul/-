@@ -1,4 +1,4 @@
-
+﻿
 // ========================================
 // Campus Money - 지출 관리
 // ========================================
@@ -137,8 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 오늘 날짜 기본 설정
     document.getElementById("expense-date").value =
-        new Date().toISOString().slice(0, 10);
+        new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
     renderExpenses();
 });
-
